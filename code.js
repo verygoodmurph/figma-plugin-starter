@@ -22,7 +22,7 @@ let pluginData; // Used to store selected nodes data
 
 // Common functions
 // let documentCollections = await figma.variables.getLocalVariableCollectionsAsync();
-// let documentCollectionsById = await figma.variables.getLocalVariableCollectionsByIdAsync(id);
+// let documentCollectionsById = await figma.variables.getVariableCollectionByIdAsync(id);
 // let documentVariable = await figma.variables.getVariableByIdAsync(id);
 // let documentTextStyles = await figma.getLocalTextStylesAsync();
 // let documentColorStyles = await figma.getLocalPaintStylesAsync();

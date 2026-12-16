@@ -35,12 +35,12 @@ await figma.loadFontAsync(node.fontName);
 node.characters = "New text";
 
 // Variables
-var collections = await figma.variables.getLocalVariableCollectionsAsync();
-var variable = await figma.variables.getVariableByIdAsync(id);
+const collections = await figma.variables.getLocalVariableCollectionsAsync();
+const variable = await figma.variables.getVariableByIdAsync(id);
 
 // Styles
-var textStyles = await figma.getLocalTextStylesAsync();
-var colorStyles = await figma.getLocalPaintStylesAsync();
+const textStyles = await figma.getLocalTextStylesAsync();
+const colorStyles = await figma.getLocalPaintStylesAsync();
 ```
 
 ### Error Handling
@@ -61,8 +61,8 @@ try {
 function traverse(node, callback) {
   callback(node);
   if ("children" in node) {
-    for (var i = 0; i < node.children.length; i++) {
-      traverse(node.children[i], callback);
+    for (const child of node.children) {
+      traverse(child, callback);
     }
   }
 }
@@ -118,7 +118,7 @@ Update these fields in `manifest.json` when building:
 - **`editorType`**: `["figma"]`, `["figjam"]`, `["dev"]`, or `["slides"]`
 - **`capabilities`**: Add `["codegen"]` for Dev Mode plugins
 - **`permissions`**: Add `["teamlibrary"]` to access external library files
-- **`networkAccess.allowedDomains`**: Allowlist for any `fetch()` calls in ui.html
+- **`networkAccess.allowedDomains`**: Allowlist for any network requests, from `code.js` or `ui.html`
 - **`enableProposedApi`**: `true` only for experimental APIs
 - **`documentAccess`**: `"dynamic-page"` is the default
 
@@ -146,7 +146,7 @@ Update these fields in `manifest.json` when building:
 ### Variables API
 
 - `figma.variables.getLocalVariableCollectionsAsync()` — all collections
-- `figma.variables.getLocalVariableCollectionsByIdAsync(id)` — specific collection
+- `figma.variables.getVariableCollectionByIdAsync(id)` — specific collection
 - `figma.variables.getVariableByIdAsync(id)` — specific variable
 
 ### Styles API

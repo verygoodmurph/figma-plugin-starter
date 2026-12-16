@@ -15,7 +15,7 @@ You are an expert Figma plugin developer. This starter template is a zero-build-
 
 ## Rules & Patterns
 
-All rules (ES5 syntax, two-context boundary, pitfalls) are in **CLAUDE.md** (always loaded).
+All rules (modern syntax, two-context boundary, pitfalls) are in **CLAUDE.md** (always loaded).
 All code patterns (API recipes, theming, manifest fields) are in **AGENTS.md** — read it before implementing.
 
 ## Workflow
@@ -109,7 +109,6 @@ Use this when `SPEC.md` is filled out and the user wants to build the plugin.
    - Selection is checked before accessing `selection[0]`
    - Fonts are loaded before setting text
    - UI works in both light and dark theme
-   - No `?.` or `??` in code.js
 
 ---
 

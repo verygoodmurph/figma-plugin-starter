@@ -10,7 +10,7 @@ A zero-build-step Figma plugin template. Two files do all the work: `code.js` (p
 
 ## Architecture: Two Isolated Contexts
 
-- **`code.js`** — Figma API access (`figma.*`). No DOM, no `window`, no `document`, no `fetch`.
+- **`code.js`** — Figma API access (`figma.*`). No DOM, no `window`, no `document`. `fetch` is available.
 - **`ui.html`** — Standard browser iframe. No `figma.*` access.
 - The only bridge between them is `postMessage`.
 
@@ -26,10 +26,11 @@ Always validate `msg.type` before acting. Always wrap UI→Code messages in `{ p
 
 ## Pitfalls
 
-- **`?.` and `??` in code.js** — BROKEN. Use `node && node.type` and `||` instead. Write ES5-compatible code in `code.js`; `ui.html` supports modern JS.
+- **Syntax** — Write modern JavaScript in both files: `const`/`let`, arrow functions, destructuring, spread, `async`/`await`, `?.`, `??`. Prefer `??` over `||` for defaults, so `0`, `""` and `false` are kept.
+- **Missing globals in code.js** — No `structuredClone` (use `JSON.parse(JSON.stringify(x))`) and no `TextEncoder`/`TextDecoder` (do that work in `ui.html`).
 - **Font loading** — Always `await figma.loadFontAsync(node.fontName)` before setting `.characters`.
 - **Empty selection** — Check `selection.length` before accessing `selection[0]`.
-- **Missing domains** — Declare external domains in `manifest.json` `networkAccess.allowedDomains` or `fetch()` fails silently.
+- **Missing domains** — Declare external domains in `manifest.json` `networkAccess.allowedDomains` or requests from either file are blocked.
 - **Error handling** — Wrap all Figma API calls in try-catch with `figma.notify("msg", { error: true })`.
 
 ## API Rules
@@ -52,7 +53,7 @@ Always validate `msg.type` before acting. Always wrap UI→Code messages in `{ p
 1. Fill out `SPEC.md` with features, UI layout, message protocol, API usage, edge cases
 2. Update `manifest.json` — name, id, editorType, permissions, allowedDomains
 3. Implement `code.js` then `ui.html`
-4. Validate: every message type has sender + receiver, all API calls in try-catch, no `?.`/`??` in code.js
+4. Validate: every message type has sender + receiver, all API calls in try-catch
 
 **Add a feature:**
 1. Create `SPEC-FEATURE-<NAME>.md` documenting the feature

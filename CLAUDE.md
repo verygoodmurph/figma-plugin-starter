@@ -19,7 +19,7 @@ AGENTS.md           → Code recipes, API reference, best practices
 
 The plugin runs in **two separate environments** that communicate only via message passing:
 
-- **`code.js`** — Figma API access (`figma.*`). **No DOM, no `window`, no `document`, no `fetch`.**
+- **`code.js`** — Figma API access (`figma.*`). **No DOM, no `window`, no `document`.** `fetch` is available.
 - **`ui.html`** — Standard browser iframe. **No `figma.*` access.**
 
 ```javascript
@@ -49,11 +49,12 @@ Always validate `msg.type` before acting. Always wrap UI→Code messages in `{ p
 
 ## Pitfalls
 
-- **`?.` and `??` in code.js** — BROKEN. Use `node && node.type` and `||` instead. Write ES5-compatible code in `code.js`; `ui.html` supports modern JS.
-- **Cross-context access** — `code.js` cannot use `document`/`window`/`fetch`. `ui.html` cannot call `figma.*`. The only bridge is `postMessage`.
+- **Syntax** — Write modern JavaScript in both files: `const`/`let`, arrow functions, destructuring, spread, `async`/`await`, `?.`, `??`. Prefer `??` over `||` for defaults, so `0`, `""` and `false` are kept.
+- **Missing globals in code.js** — No `structuredClone` (use `JSON.parse(JSON.stringify(x))`) and no `TextEncoder`/`TextDecoder` (do that work in `ui.html`).
+- **Cross-context access** — `code.js` cannot use `document`/`window`. `ui.html` cannot call `figma.*`. The only bridge is `postMessage`.
 - **Font loading** — Always `await figma.loadFontAsync(node.fontName)` before setting `.characters`.
 - **Empty selection** — Check `selection.length` before accessing `selection[0]`.
-- **Missing domains** — Declare external domains in `manifest.json` `networkAccess.allowedDomains` or `fetch()` fails silently.
+- **Missing domains** — Declare external domains in `manifest.json` `networkAccess.allowedDomains` or requests from either file are blocked.
 - **Error handling** — Wrap all Figma API calls in try-catch with `figma.notify("msg", { error: true })`.
 
 ## Development Workflow
